@@ -4,6 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 type CameraMode = "first" | "third";
+
 type TreePlacement = {
   path: string;
   position: [number, number, number];
@@ -13,32 +14,62 @@ type TreePlacement = {
 
 const forestTrees: TreePlacement[] = [
   // Pine woodland at the beginning of the journey, guiding the player toward the bridge.
-  { path: "/models/PineTrees/PineTree.glb", position: [-5.8, 0, 13], scale: 0.70, rotation: 0.3 },
-  { path: "/models/PineTrees/PineTree2.glb", position: [5.5, 0, 12], scale: 0.70, rotation: 1.0 },
-  { path: "/models/PineTrees/PineTree3.glb", position: [-7.5, 0, 8], scale: 0.70, rotation: 0.8 },
+  { path: "/models/PineTrees/PineTree.glb", position: [-2, 0, 13], scale: 0.70, rotation: 0.3 },
+  { path: "/models/PineTrees/PineTree.glb", position: [-3.5, 0, 10], scale: 0.70, rotation: 0.3 },
+  { path: "/models/PineTrees/PineTree2.glb", position: [4, 0, 12], scale: 0.70, rotation: 1.0 },
+  { path: "/models/PineTrees/PineTree2.glb", position: [3, 0, 8], scale: 0.70, rotation: 1.0 },
+  { path: "/models/PineTrees/PineTree4.glb", position: [0, 0, 6], scale: 0.70, rotation: 1.0 },
+  { path: "/models/PineTrees/PineTree3.glb", position: [-6, 0, 8], scale: 0.70, rotation: 0.8 },
   { path: "/models/PineTrees/PineTree4.glb", position: [7.2, 0, 7], scale: 0.70, rotation: -0.4 },
   { path: "/models/PineTrees/PineTree2.glb", position: [-7.4, 0, 2], scale: 0.70, rotation: 0.2 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [-4, 0, 1], scale: 0.60, rotation: 1.5 },
   { path: "/models/PineTrees/PineTree3.glb", position: [6.8, 0, 1], scale: 0.70, rotation: 1.4 },
+  { path: "/models/PineTrees/PineTree3.glb", position: [2, 0, -1], scale: 0.70, rotation: 1.4 },
   { path: "/models/PineTrees/PineTree.glb", position: [-11, 0, 12], scale: 0.70, rotation: 0.7 },
   { path: "/models/PineTrees/PineTree4.glb", position: [11, 0, 11], scale: 0.70, rotation: 1.1 },
   { path: "/models/PineTrees/PineTree2.glb", position: [-11, 0, 4], scale: 0.70, rotation: 0.1 },
   { path: "/models/PineTrees/PineTree3.glb", position: [11, 0, 3], scale: 0.70, rotation: 0.6 },
 
+  // RIGHT / NON-LAKE SIDE OF THE PATH:
+  // New oak woodland fills the gap beside the pines near the river's starting end.
+  // This is on the player's right while approaching the bridge; the path and river remain clear.
+  { path: "/models/OakTrees/OakTree1.glb", position: [15.0, 0, 10.0], scale: 0.62, rotation: 0.35 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [18.2, 0, 7.0], scale: 0.68, rotation: 1.25 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [14.8, 0, 4.0], scale: 0.58, rotation: -0.65 },
+  { path: "/models/OakTrees/OakTree4.glb", position: [18.0, 0, 1.0], scale: 0.66, rotation: 2.0 },
+  { path: "/models/OakTrees/OakTree1.glb", position: [4.5, 0, -1.0], scale: 0.60, rotation: -1.0 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [6.6, 0, -2], scale: 0.68, rotation: 1.25 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [10, 0, -6.5], scale: 0.68, rotation: 1.25 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [11, 0, -2.0], scale: 0.58, rotation: -0.65 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [17.2, 0, -5.0], scale: 0.64, rotation: 0.8 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [13.8, 0, -8.0], scale: 0.58, rotation: 1.65 },
+
   // Willows are kept beside the lake.
-  { path: "/models/WillowTrees/NightWillow.glb", position: [-11, 0, -7], scale: 0.60, rotation: 0.4 },
+  { path: "/models/WillowTrees/NightWillow.glb", position: [-11, 0, -5], scale: 0.60, rotation: 0.4 },
   { path: "/models/WillowTrees/NightWillow2.glb", position: [-13, 0, -12], scale: 0.60, rotation: 1.2 },
-  { path: "/models/WillowTrees/NightWillow3.glb", position: [-5, 0, -14], scale: 0.60, rotation: -0.5 },
+  { path: "/models/WillowTrees/NightWillow3.glb", position: [-9, 0, -16], scale: 0.60, rotation: -0.5 },
+  { path: "/models/WillowTrees/NightWillow2.glb", position: [0, 0, -10], scale: 0.60, rotation: 0.4 },
   { path: "/models/WillowTrees/NightWillow.glb", position: [-17, 0, -10], scale: 0.60, rotation: 0.9 },
+
   { path: "/models/OakTrees/OakTree1.glb", position: [-17, 0, -4], scale: 0.60, rotation: 0.8 },
-  { path: "/models/OakTrees/OakTree2.glb", position: [-16, 0, -17], scale: 0.60, rotation: 0.2 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [-3, 0, -15], scale: 0.60, rotation: 0.2 },
+
+  // Existing oaks farther along the approach after the bridge.
+  { path: "/models/OakTrees/OakTree1.glb", position: [3.5, 0, -9.5], scale: 0.58, rotation: 0.35 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [1.8, 0, -12.8], scale: 0.64, rotation: 1.15 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [6.0, 0, -13.5], scale: 0.56, rotation: -0.6 },
+  { path: "/models/OakTrees/OakTree4.glb", position: [2.8, 0, -16.2], scale: 0.66, rotation: 2.1 },
+  { path: "/models/OakTrees/OakTree1.glb", position: [7.0, 0, -17.8], scale: 0.60, rotation: -1.0 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [4.2, 0, -20.5], scale: 0.55, rotation: 0.9 },
+  { path: "/models/OakTrees/OakTree2.glb", position: [9.0, 0, -20.0], scale: 0.58, rotation: 1.7 },
 
   // Oaks frame the cabin property; pines continue beyond them along the outer edge.
-  { path: "/models/OakTrees/OakTree3.glb", position: [-2, 0, -18], scale: 0.60, rotation: 1.5 },
-  { path: "/models/OakTrees/OakTree4.glb", position: [20, 0, -12], scale: 0.60, rotation: 1.3 },
-  { path: "/models/OakTrees/OakTree1.glb", position: [20, 0, -21], scale: 0.60, rotation: -0.4 },
+  { path: "/models/OakTrees/OakTree3.glb", position: [3, 0, -17], scale: 0.60, rotation: 0.5 },
+  { path: "/models/OakTrees/OakTree4.glb", position: [26, 0, -12], scale: 0.60, rotation: 1.3 },
+  { path: "/models/OakTrees/OakTree1.glb", position: [27, 0, -21], scale: 0.60, rotation: -0.4 },
   { path: "/models/OakTrees/OakTree2.glb", position: [-2, 0, -26], scale: 0.60, rotation: 0.5 },
-  { path: "/models/PineTrees/PineTree4.glb", position: [24, 0, -10], scale: 0.70, rotation: 0.5 },
-  { path: "/models/PineTrees/PineTree2.glb", position: [24, 0, -24], scale: 0.70, rotation: 1.1 },
+  { path: "/models/PineTrees/PineTree4.glb", position: [30, 0, -10], scale: 0.70, rotation: 0.5 },
+  { path: "/models/PineTrees/PineTree2.glb", position: [30, 0, -26], scale: 0.70, rotation: 1.1 },
   { path: "/models/PineTrees/PineTree3.glb", position: [-23, 0, -20], scale: 0.70, rotation: 0.3 },
   { path: "/models/PineTrees/PineTree.glb", position: [-23, 0, -7], scale: 0.70, rotation: 0.7 },
 
@@ -54,7 +85,8 @@ const pathPoints: [number, number, number][] = [
   [0, 0.025, 15], [1.4, 0.025, 12], [-1.8, 0.025, 9],
   [-4.1, 0.025, 6], [-4.4, 0.025, 3.5], [-2.2, 0.025, 1.2],
   [-0.8, 0.025, -0.4], [1.8, 0.025, -3.2], [4.8, 0.025, -5.8],
-  [6.2, 0.025, -8.5], [8.8, 0.025, -10.8], [9, 0.025, -14.2],
+  [6.2, 0.025, -8.5], [8.8, 0.025, -10.8],
+  [10.8, 0.025, -12.0], [13.0, 0.025, -13.5], [15, 0.025, -14.6],
 ];
 
 const riverPoints: [number, number, number][] = [
@@ -68,6 +100,7 @@ function makeRibbon(points: [number, number, number][], width: number) {
   const divisions = 100;
   const vertices: number[] = [];
   const indices: number[] = [];
+
   for (let i = 0; i <= divisions; i++) {
     const t = i / divisions;
     const point = curve.getPoint(t);
@@ -75,11 +108,13 @@ function makeRibbon(points: [number, number, number][], width: number) {
     const side = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize().multiplyScalar(width / 2);
     vertices.push(point.x - side.x, point.y, point.z - side.z);
     vertices.push(point.x + side.x, point.y, point.z + side.z);
+
     if (i < divisions) {
       const a = i * 2;
       indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
   }
+
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
   geometry.setIndex(indices);
@@ -95,6 +130,7 @@ function Ribbon({ points, width, color, roughness = 1 }: {
 }) {
   const geometry = useMemo(() => makeRibbon(points, width), [points, width]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+
   return (
     <mesh geometry={geometry} receiveShadow>
       <meshStandardMaterial color={color} roughness={roughness} side={THREE.DoubleSide} />
@@ -142,6 +178,7 @@ function Clouds() {
   const cloudPositions: [number, number, number][] = [
     [-10, 13, -18], [8, 15, -25], [17, 12, -8], [-20, 14, -30],
   ];
+
   return (
     <>
       {cloudPositions.map((position, index) => (
@@ -220,7 +257,7 @@ function Bridge() {
 
 function Cabin() {
   return (
-    <group position={[9, 0, -22]}>
+    <group position={[17, 0, -22]} rotation={[0, -0.55, 0]}>
       <mesh position={[0, 1.45, 0]} castShadow receiveShadow>
         <boxGeometry args={[5.2, 2.9, 4.4]} />
         <meshStandardMaterial color="#654b3e" roughness={1} />
@@ -265,20 +302,13 @@ function Cabin() {
 
 function Garden() {
   const flowers: [number, number, number][] = [
-    [3.2, 0.18, -17], [14.8, 0.18, -17.5], [3.4, 0.18, -21],
-    [14.6, 0.18, -21.5], [4.0, 0.18, -26], [14.0, 0.18, -26],
-    [7.0, 0.18, -28], [11.0, 0.18, -28],
+    [-5.8, 0.18, 5], [5.8, 0.18, 4.5], [-5.6, 0.18, 1],
+    [5.6, 0.18, 0.5], [-5.0, 0.18, -4], [5.0, 0.18, -4],
+    [-2.0, 0.18, -6], [2.0, 0.18, -6],
   ];
+
   return (
-    <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[9, 0.015, -21]}>
-        <circleGeometry args={[8.4, 64]} />
-        <meshStandardMaterial color="#40553e" roughness={1} />
-      </mesh>
-      <Ribbon points={[
-        [9, 0.07, -14.6], [9, 0.07, -16.5], [7.1, 0.07, -18.2],
-        [7.3, 0.07, -20.2], [9.4, 0.07, -21.8], [9, 0.07, -23.5],
-      ]} width={1.8} color="#777681" />
+    <group position={[17, 0, -22]} rotation={[0, -0.55, 0]}>
       {flowers.map((p, i) => (
         <group key={i} position={p}>
           <mesh position={[0, 0.18, 0]}>
@@ -291,13 +321,13 @@ function Garden() {
           </mesh>
         </group>
       ))}
-      {[[2.8, -19], [15.2, -19], [3.4, -25], [14.6, -25]].map(([x, z], i) => (
+      {[[-6.2, 3], [6.2, 3], [-5.6, -3], [5.6, -3]].map(([x, z], i) => (
         <mesh key={i} position={[x, 0.28, z]} castShadow>
           <sphereGeometry args={[0.48, 12, 10]} />
           <meshStandardMaterial color="#49634b" roughness={1} />
         </mesh>
       ))}
-    </>
+    </group>
   );
 }
 
@@ -309,6 +339,7 @@ function Fireflies() {
     z: 7 - (i * 0.83),
     phase: i * 0.7,
   })), []);
+
   useFrame(({ clock }) => {
     if (group.current) {
       group.current.children.forEach((child, i) => {
@@ -319,6 +350,7 @@ function Fireflies() {
       });
     }
   });
+
   return (
     <group ref={group}>
       {positions.map((p, i) => (
@@ -367,6 +399,7 @@ function PlayerController({ mode }: { mode: CameraMode }) {
       pitch.current -= event.movementY * 0.002;
       pitch.current = THREE.MathUtils.clamp(pitch.current, -1.2, 1.2);
     };
+
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     document.addEventListener("mousemove", onMouseMove);
@@ -414,7 +447,8 @@ function PlayerController({ mode }: { mode: CameraMode }) {
       const blockedByTree = treeCollisionPositions.some(([x, , z]) =>
         Math.hypot(nextX - x, nextZ - z) < 1.35
       );
-      const nearCabin = nextX > 6.0 && nextX < 12.0 && nextZ > -24.5 && nextZ < -19.0;
+      const nearCabin = nextX > 14.0 && nextX < 20.0 && nextZ > -24.5 && nextZ < -19.0;
+
       if (!blockedByTree && !nearCabin) {
         player.current.x = nextX;
         player.current.z = nextZ;
@@ -462,14 +496,36 @@ function Forest({ mode }: { mode: CameraMode }) {
     <>
       <color attach="background" args={["#101b35"]} />
       <fog attach="fog" args={["#101b35", 24, 78]} />
-      <ambientLight intensity={0.25} color="#8999c4" />
-      <hemisphereLight args={["#879bc9", "#18251f", 0.3]} />
-      <directionalLight position={[16, 22, -20]} intensity={0.75} color="#b5c9f2" castShadow />
-      <directionalLight position={[-12, 10, -12]} intensity={0.12} color="#829dc9" />
-      <pointLight position={[-9, 7, -10]} color="#a9c8ff" intensity={7} distance={18} decay={1.6} />
+
+      <ambientLight intensity={0.32} color="#8999c4" />
+
+      <hemisphereLight
+        args={["#9aaddb", "#243326", 0.4]}
+      />
+
+      <directionalLight
+        position={[16, 22, -20]}
+        intensity={0.9}
+        color="#c0d2ff"
+        castShadow
+      />
+
+      <directionalLight
+        position={[-12, 10, -12]}
+        intensity={0.18}
+        color="#829dc9"
+      />
+
+      <pointLight
+        position={[-9, 7, -10]}
+        color="#b4ceff"
+        intensity={8}
+        distance={22}
+        decay={1.6}
+      />
+
       <Moon />
       <Clouds />
-
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -2]} receiveShadow>
         <planeGeometry args={[100, 100]} />
         <meshStandardMaterial color="#243c32" roughness={1} />
